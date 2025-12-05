@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Hütter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #3a3a3a;
+            color: white;
+            overflow: hidden;
+        }
+
+        .slides-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            display: flex;
+            height: 100vh;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 40px;
+            z-index: 100;
+        }
+
+        .language-selector {
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .language-selector span {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .language-selector span.active {
+            opacity: 1;
+        }
+
+        .language-selector span:hover {
+            opacity: 1;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-top: -5px;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background: white;
+        }
+
+        .timeline-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 80px;
+            z-index: 100;
+        }
+
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .timeline-label {
+            cursor: pointer;
+            transition: opacity 0.3s;
+            opacity: 0.7;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .timeline-label:hover {
+            opacity: 1;
+        }
+
+        .timeline-track {
+            position: relative;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .timeline-progress {
+            position: absolute;
+            left: 0;
+            top: -1px;
+            height: 4px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .timeline-dots {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .dot-wrapper {
+            position: absolute;
+            top: -4px;
+            transform: translateX(-50%);
+            cursor: pointer;
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .dot-wrapper:hover .timeline-dot {
+            transform: scale(1.3);
+        }
+
+        /* Slide content styling */
+        .slide-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .slide-text {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Join Us styling for first slide */
+        .join-us-content {
+            text-align: center;
+        }
+
+        .join-us-title {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 80px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container {
+                padding: 30px 20px;
+            }
+
+            .timeline-labels {
+                font-size: 9px;
+            }
+
+            .slide-title {
+                font-size: 32px;
+            }
+
+            .join-us-title {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="language-selector">
+            <span class="active">EN</span> | <span>DE</span> | <span>IT</span>
+        </div>
+        <div class="logo">
+            HOUSE|OF<br>
+            <span class="logo-subtitle">hütter</span>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div class="slides-wrapper">
+        <div class="slides-container" id="slidesContainer">
+            <div class="slide" data-section="0">
+                <div class="slide-content">
+                    <div class="slide-title">PHILOSOPHY</div>
+                    <div class="slide-text">
+                        Our philosophy centers on creating memorable experiences through exceptional hospitality and attention to detail.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="1">
+                <div class="slide-content">
+                    <div class="slide-title">HEIDELBERG</div>
+                    <div class="slide-text">
+                        Located in the heart of historic Heidelberg, our first location offers a unique blend of tradition and modern luxury.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="2">
+                <div class="slide-content">
+                    <div class="slide-title">HEIDELBERG II</div>
+                    <div class="slide-text">
+                        Experience our second Heidelberg location with exclusive amenities.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="3">
+                <div class="slide-content">
+                    <div class="slide-title">MÜNCHEN</div>
+                    <div class="slide-text">
+                        In the vibrant city of Munich, discover Bavarian hospitality reimagined.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="4">
+                <div class="slide-content">
+                    <div class="slide-title">MÜNCHEN II</div>
+                    <div class="slide-text">
+                        Our second Munich location brings contemporary style to the city center.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="5">
+                <div class="slide-content">
+                    <div class="slide-title">HINTERTHAL</div>
+                    <div class="slide-text">
+                        Nestled in the Austrian Alps, a mountain retreat like no other.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="6">
+                <div class="slide-content">
+                    <div class="slide-title">HINTERTHAL II</div>
+                    <div class="slide-text">
+                        Additional alpine accommodations for the ultimate mountain experience.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="7">
+                <div class="slide-content">
+                    <div class="slide-title">MEDITERRANEAN</div>
+                    <div class="slide-text">
+                        Sun-soaked shores and azure waters await at our Mediterranean location.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="8">
+                <div class="slide-content">
+                    <div class="slide-title">MEDITERRANEAN II</div>
+                    <div class="slide-text">
+                        Experience coastal luxury at its finest.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="9">
+                <div class="slide-content">
+                    <div class="slide-title">CONTACTS</div>
+                    <div class="slide-text">
+                        Get in touch with us to plan your perfect stay.
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-section="10">
+                <div class="join-us-content">
+                    <div class="join-us-title">Join us</div>
+                    <div class="contact-info">
+                        NEUENHEIMER LANDSTRASSE 12<br>
+                        69120 HEIDELBERG<br><br>
+                        BOOKING@HOUSEOFHUETTER.COM<br>
+                        +4962216565650
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        <div class="timeline-labels" id="timelineLabels"></div>
+        <div class="timeline-track">
+            <div class="timeline-progress" id="timelineProgress"></div>
+            <div class="timeline-dots" id="timelineDots"></div>
+        </div>
+    </div>
+
+    <script>
+        const sections = [
+            { name: 'PHILOSOPHY', index: 0 },
+            { name: 'HEIDELBERG', index: 1, hasDouble: true },
+            { name: '', index: 2 },
+            { name: 'MÜNCHEN', index: 3, hasDouble: true },
+            { name: '', index: 4 },
+            { name: 'HINTERTHAL', index: 5, hasDouble: true },
+            { name: '', index: 6 },
+            { name: 'MEDITERRANEAN', index: 7, hasDouble: true },
+            { name: '', index: 8 },
+            { name: 'CONTACTS', index: 9 }
+        ];
+
+        const slidesContainer = document.getElementById('slidesContainer');
+        const timelineProgress = document.getElementById('timelineProgress');
+        const timelineLabels = document.getElementById('timelineLabels');
+        const timelineDots = document.getElementById('timelineDots');
+
+        let currentSlide = 0;
+        let isScrolling = false;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        // Calculate dot positions (evenly spaced)
+        const dotPositions = [];
+        sections.forEach((section, idx) => {
+            dotPositions.push((idx / (sections.length - 1)) * 100);
+        });
+
+        // Create timeline structure
+        sections.forEach((section, idx) => {
+            const label = document.createElement('div');
+            label.className = 'timeline-label';
+            label.textContent = section.name;
+            label.style.flex = '1';
+            label.style.textAlign = idx === 0 ? 'left' : idx === sections.length - 1 ? 'right' : 'center';
+            if (section.name) {
+                label.onclick = () => goToSlide(section.index);
+            }
+            timelineLabels.appendChild(label);
+
+            const dotWrapper = document.createElement('div');
+            dotWrapper.className = 'dot-wrapper';
+            dotWrapper.style.left = `${(idx / (sections.length - 1)) * 100}%`;
+            dotWrapper.onclick = () => goToSlide(section.index);
+            
+            const dot = document.createElement('div');
+            dot.className = 'timeline-dot';
+            dotWrapper.appendChild(dot);
+            timelineDots.appendChild(dotWrapper);
+        });
+
+        function goToSlide(index) {
+            if (index < 0 || index > 9) return;
+            
+            currentSlide = index;
+            const offset = -currentSlide * 100;
+            slidesContainer.style.transform = `translateX(${offset}vw)`;
+            
+            updateTimeline();
+        }
+
+        function updateTimeline() {
+            const progressPercent = dotPositions[currentSlide];
+            timelineProgress.style.width = `${progressPercent}%`;
+        }
+
+        // Mouse wheel navigation
+        let wheelTimeout;
+        function handleWheel(e) {
+            if (isScrolling) return;
+            
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                isScrolling = true;
+                
+                if (e.deltaY > 0 || e.deltaX > 0) {
+                    // Scroll down/right - next slide
+                    if (currentSlide < 9) {
+                        goToSlide(currentSlide + 1);
+                    }
+                } else if (e.deltaY < 0 || e.deltaX < 0) {
+                    // Scroll up/left - previous slide
+                    if (currentSlide > 0) {
+                        goToSlide(currentSlide - 1);
+                    }
+                }
+                
+                setTimeout(() => {
+                    isScrolling = false;
+                }, 600);
+            }, 50);
+        }
+
+        // Touch/swipe navigation
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }
+
+        function handleSwipe() {
+            if (isScrolling) return;
+            
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                isScrolling = true;
+                
+                if (diff > 0 && currentSlide < 9) {
+                    // Swipe left - next slide
+                    goToSlide(currentSlide + 1);
+                } else if (diff < 0 && currentSlide > 0) {
+                    // Swipe right - previous slide
+                    goToSlide(currentSlide - 1);
+                }
+                
+                setTimeout(() => {
+                    isScrolling = false;
+                }, 600);
+            }
+        }
+
+        // Keyboard navigation
+        function handleKeyboard(e) {
+            if (isScrolling) return;
+            
+            if ((e.key === 'ArrowRight' || e.key === 'ArrowDown') && currentSlide < 9) {
+                isScrolling = true;
+                goToSlide(currentSlide + 1);
+                setTimeout(() => { isScrolling = false; }, 600);
+            } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowUp') && currentSlide > 0) {
+                isScrolling = true;
+                goToSlide(currentSlide - 1);
+                setTimeout(() => { isScrolling = false; }, 600);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('wheel', handleWheel, { passive: true });
+        document.addEventListener('touchstart', handleTouchStart, { passive: true });
+        document.addEventListener('touchend', handleTouchEnd, { passive: true });
+        document.addEventListener('keydown', handleKeyboard);
+
+        // Initial state
+        updateTimeline();
+    </script>
+</body>
+</html>
